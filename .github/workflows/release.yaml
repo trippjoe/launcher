@@ -143,7 +143,6 @@ jobs:
       - name: Install NPM Dependencies
         run: |
           yarn install --frozen-lockfile
-          yarn build
 
       - uses: tauri-apps/tauri-action@v1
         if: matrix.platform != 'ubuntu-24.04'
