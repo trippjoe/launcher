@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   create-tag:
-    if: github.event.repository.fork && github.ref == 'refs/heads/dev'
+    if: github.event.repository.fork && github.ref == 'refs/heads/workflow-linux-arch'
     name: "Create New Tag"
     runs-on: ubuntu-latest
     outputs:
@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: dev
+          ref: ${{ github.ref_name }}
 
       - name: Setup Node
         uses: actions/setup-node@v7
