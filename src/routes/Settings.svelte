@@ -7,8 +7,6 @@
   import Decompiler from "./settings/Decompiler.svelte";
   import { route } from "../router";
   import Backgrounds from "./settings/Backgrounds.svelte";
-  import { type } from "@tauri-apps/plugin-os"; // TODO: temporary while convertFileSrc is broken on linux
-  import { isInDebugMode } from "$lib/utils/common";
 
   let tab = route.params.tab;
 
@@ -58,16 +56,13 @@
     >
       <Mods />
     </TabItem>
-    <!-- TODO: temporary while convertFileSrc is broken on linux -->
-    {#if type() !== "linux" || isInDebugMode()}
-      <TabItem
-        {activeClass}
-        {inactiveClass}
-        open={tab == "backgrounds"}
-        title={$_("settings_tabs_backgrounds")}
-      >
-        <Backgrounds />
-      </TabItem>
-    {/if}
+    <TabItem
+      {activeClass}
+      {inactiveClass}
+      open={tab == "backgrounds"}
+      title={$_("settings_tabs_backgrounds")}
+    >
+      <Backgrounds />
+    </TabItem>
   </Tabs>
 </div>
